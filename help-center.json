@@ -1,0 +1,85 @@
+[
+  {
+    "query": "How do I reset my password?",
+    "relevant": [
+      "auth-02"
+    ],
+    "before": [
+      "auth-02",
+      "auth-01",
+      "faq-01"
+    ],
+    "after": [
+      "faq-01",
+      "auth-01",
+      "account-04",
+      "auth-02"
+    ]
+  },
+  {
+    "query": "Can I return an opened item?",
+    "relevant": [
+      "returns-01",
+      "returns-04"
+    ],
+    "before": [
+      "returns-01",
+      "faq-02",
+      "returns-04"
+    ],
+    "after": [
+      "returns-01",
+      "returns-04",
+      "faq-02"
+    ]
+  },
+  {
+    "query": "How do I change my billing address?",
+    "relevant": [
+      "billing-03"
+    ],
+    "before": [
+      "billing-02",
+      "faq-01",
+      "account-04"
+    ],
+    "after": [
+      "billing-03",
+      "billing-02",
+      "faq-01"
+    ]
+  },
+  {
+    "query": "Where is my order?",
+    "relevant": [
+      "shipping-01"
+    ],
+    "before": [
+      "shipping-02",
+      "shipping-01",
+      "faq-01"
+    ],
+    "after": [
+      "shipping-01",
+      "shipping-02",
+      "faq-01"
+    ]
+  },
+  {
+    "query": "How long does a refund take?",
+    "relevant": [
+      "returns-05",
+      "billing-07"
+    ],
+    "before": [
+      "returns-05",
+      "billing-07",
+      "faq-02"
+    ],
+    "after": [
+      "returns-05",
+      "faq-02",
+      "billing-01"
+    ]
+  }
+]

@@ -1,0 +1,100 @@
+* { box-sizing: border-box; }
+body {
+  --ink: #171d29;
+  --muted: #586272;
+  --line: #dce0e6;
+  --accent: #214bbe;
+  --tint: #e9efff;
+  margin: 0;
+  background: #f6f7f9;
+  color: var(--ink);
+  font: 15px/1.5 system-ui, sans-serif;
+}
+.plum { --accent: #733a9e; --tint: #f4ebfc; background: #faf8fb; }
+.pine { --accent: #00664d; --tint: #dbf5ec; background: #f5f8f6; }
+header { background: white; border-bottom: 1px solid var(--line); }
+nav, main { max-width: 1120px; width: 92%; margin: auto; }
+nav, .source, .toolbar, .buttons, summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+nav, .source { justify-content: space-between; }
+nav { height: 70px; font-size: 19px; letter-spacing: -.6px; }
+.mark {
+  display: inline-block;
+  width: 7px;
+  height: 21px;
+  margin: 0 23px 0 3px;
+  background: var(--accent);
+  box-shadow: 9px -5px var(--accent), 18px 2px var(--accent);
+  transform: skew(-13deg);
+  vertical-align: middle;
+}
+a { color: var(--ink); font-size: 14px; text-decoration: none; letter-spacing: 0; }
+a:hover { text-decoration: underline; }
+main { padding: 48px 0 70px; }
+.eyebrow { color: var(--accent); font: bold 12px monospace; letter-spacing: 1.6px; text-transform: uppercase; }
+h1 { font-size: clamp(32px, 5vw, 53px); line-height: 1.1; letter-spacing: -.049em; margin: 12px 0; }
+p, small { color: var(--muted); }
+.intro p { font-size: 17px; margin: 0 0 32px; max-width: 740px; }
+.source, .results, #metrics article, dialog {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: white;
+  padding: 18px 22px;
+  overflow-wrap: anywhere;
+}
+.source strong { font: bold 14px monospace; }
+small { display: block; font-size: 13px; }
+button, select, input, textarea {
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  border-radius: 7px;
+  border: 1px solid #cbd0d9;
+  background: white;
+  padding: 9px 13px;
+}
+button, select, summary { cursor: pointer; }
+button { font-weight: 600; }
+button:hover, select:hover { border-color: var(--accent); }
+.primary { background: var(--accent); color: white; border-color: var(--accent); }
+.primary:hover { filter: brightness(.9); }
+#metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
+#metrics article { border-top: 3px solid var(--accent); }
+#metrics strong { display: block; margin-top: 6px; font-size: clamp(19px, 2.3vw, 30px); letter-spacing: -.04em; }
+#metrics small { font-weight: 550; }
+.results { padding: 0; }
+.toolbar, summary { padding: 18px 22px; }
+h2 { margin: 0 auto 0 0; letter-spacing: -.035em; font-size: 20px; }
+input[type=number] { width: 78px; }
+details { border-top: 1px solid var(--line); }
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary:hover, details[open] summary { background: var(--tint); }
+summary::after { content: "+"; font: 20px monospace; color: var(--accent); }
+details[open] summary::after { content: "−"; }
+summary strong { flex: 1 1 180px; font-size: 15px; }
+summary small { font-family: monospace; }
+.tag { font-size: 12px; font-weight: 650; padding: 4px 10px; border-radius: 6px; background: var(--tint); color: var(--accent); }
+.bad { color: #a32b20; background: #ffebe7; }
+.good { color: #00664d; background: #ddf6e9; }
+pre { overflow: auto; margin: 0; padding: 20px 22px; font: 14px/1.6 monospace; white-space: pre-wrap; }
+#rows p { margin: 22px; }
+dialog { width: min(94vw, 650px); color: inherit; }
+dialog::backdrop { background: #10182880; }
+textarea { font-family: monospace; width: 100%; min-height: 240px; resize: vertical; }
+[role=alert] { color: #a32b20; }
+[role=alert]:empty { display: none; }
+@media (max-width: 790px) {
+  main { padding-top: 32px; }
+  #metrics { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  #metrics article, .toolbar, summary, .source { padding: 13px; }
+  .buttons { gap: 6px; }
+  button, select { padding: 9px; font-size: 13px; }
+  .toolbar h2 { flex-basis: 100%; }
+  summary strong { flex-basis: 100%; }
+  summary small { margin-right: auto; }
+}

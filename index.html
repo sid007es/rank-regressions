@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare two ranked retrieval runs with Recall@K, Hit Rate and MRR. Find lost evidence for each RAG query.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Rank Regressions · Evaluate retrieval changes</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="analysis.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="pine">
+  <header>
+    <nav>
+      <strong><span class="mark" aria-hidden="true"></span>Rank Regressions</strong>
+      <a href="https://github.com/sid007es/rank-regressions">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="eyebrow">Retrieval evaluation</div>
+      <h1>Which queries lost evidence?</h1>
+      <p>Compare ranked search results against known relevant documents. Adjust the cutoff to see which queries recovered.</p>
+    </div>
+    <section class="source" aria-label="Input">
+      <div><strong id="filename">help-center.json</strong><small>Processed locally in this browser</small></div>
+      <div class="buttons">
+        <button id="sample">Load sample</button>
+        <button id="paste">Paste JSON</button>
+        <button id="upload" class="primary">Open JSON file ↑</button>
+        <input hidden type="file" accept=".json,application/json" id="file">
+      </div>
+    </section>
+    <p id="error" role="alert"></p>
+    <section id="metrics" aria-label="Summary"></section>
+    <section class="results" aria-label="Results">
+      <div class="toolbar">
+        <h2 id="heading">Evaluate retrieval changes</h2>
+        <label>Top K <input type="number" id="cutoff" value="3" min="1" max="1000" step="1"></label>
+        <select id="filter" aria-label="Filter results"></select>
+        <button id="download">Export JSON ↓</button>
+      </div>
+      <div id="rows"></div>
+    </section>
+  </main>
+  <dialog aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Paste JSON</h2>
+    <p id="format"></p>
+    <textarea id="input" aria-label="JSON input" spellcheck="false"></textarea>
+    <p id="paste-error" role="alert"></p>
+    <div class="buttons">
+      <button id="cancel">Cancel</button>
+      <button id="run" class="primary">Analyze</button>
+    </div>
+  </dialog>
+</body>
+</html>
